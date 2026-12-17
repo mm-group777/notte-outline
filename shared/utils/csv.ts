@@ -24,8 +24,8 @@ export class CSVHelper {
         .replace(/[\u200B-\u200D\uFEFF]/g, "")
         // Bidirectional control
         .replace(/[\u202A-\u202E\u2066-\u2069]/g, "")
-        // Formula triggers, last so that removed characters cannot hide one
-        .replace(/^([+\-=@∑√∏<>＜＞≤≥＝≠±÷×])/u, "'$1")
+        // Formula triggers, including behind leading tabs or line breaks, last so that removed characters cannot hide one
+        .replace(/^([\t\r\n]*)([+\-=@∑√∏<>＜＞≤≥＝≠±÷×])/u, "'$1$2")
     );
   }
 
