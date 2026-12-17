@@ -176,6 +176,12 @@ export const TeamValidation = {
   /** The choices for the session length in days. */
   sessionLengthDays: [7, 14, 30, 90, 180, 365],
 
+  /** The choices for the search history retention in days. */
+  searchHistoryRetentionDays: [30, 90, 180, 365],
+
+  /** The choices for the search history retention in days. */
+  searchHistoryRetention: [30, 90, 180, 365],
+
   /** The maximum number of domains per team on cloud hosted */
   maxDomains: 10,
 

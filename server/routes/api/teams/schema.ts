@@ -95,6 +95,32 @@ export const TeamsUpdateSchema = BaseSchema.extend({
           .refine((val) => TeamValidation.sessionLengthDays.includes(val), {
             error: "must be one of the available session lengths",
           }),
+        /** The number of days search history is retained. */
+        [TeamPreference.SearchHistoryRetentionDays]: z
+          .number({
+            error:
+              "must be one of the available search history retention periods",
+          })
+          .refine(
+            (val) => TeamValidation.searchHistoryRetentionDays.includes(val),
+            {
+              error:
+                "must be one of the available search history retention periods",
+            }
+          ),
+        /** The number of days search history is retained. */
+        [TeamPreference.SearchHistoryRetention]: z
+          .number({
+            error:
+              "must be one of the available search history retention periods",
+          })
+          .refine(
+            (val) => TeamValidation.searchHistoryRetentionDays.includes(val),
+            {
+              error:
+                "must be one of the available search history retention periods",
+            }
+          ),
       })
       .partial()
       .optional(),

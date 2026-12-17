@@ -19,6 +19,11 @@ type Props = {
   team: Team;
 };
 
+const preferencesPersistedExplicitly = new Set<string>([
+  TeamPreference.SearchHistoryRetentionDays,
+  TeamPreference.SearchHistoryRetention,
+]);
+
 const teamUpdater = async (ctx: Context, { params, user, team }: Props) => {
   const { allowedDomains, preferences, subdomain, ...attributes } = params;
   team.fill(attributes);
@@ -127,7 +132,8 @@ const teamUpdater = async (ctx: Context, { params, user, team }: Props) => {
     for (const key of Object.values(TeamPreference)) {
       if (
         has(preferences, key) &&
-        !isEqual(preferences[key], team.getPreference(key))
+        (!isEqual(preferences[key], team.getPreference(key)) ||
+          preferencesPersistedExplicitly.has(key))
       ) {
         team.setPreference(key, preferences[key]);
       }

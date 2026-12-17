@@ -134,6 +134,16 @@ function Security() {
     [t]
   );
 
+  const searchHistoryRetentionOptions: Option[] = React.useMemo(
+    () =>
+      TeamValidation.searchHistoryRetentionDays.map((days): Option => ({
+        type: "item",
+        label: t("{{ count }} days", { count: days }),
+        value: String(days),
+      })),
+    [t]
+  );
+
   const showSuccessMessage = React.useMemo(
     () =>
       debounce(() => {
@@ -267,6 +277,17 @@ function Security() {
       const preferences = {
         ...team.preferences,
         [TeamPreference.SessionLengthDays]: Number(days),
+      };
+      await saveData({ preferences });
+    },
+    [saveData, team.preferences]
+  );
+
+  const handleSearchHistoryRetentionChange = React.useCallback(
+    async (days: string) => {
+      const preferences = {
+        ...team.preferences,
+        [TeamPreference.SearchHistoryRetentionDays]: Number(days),
       };
       await saveData({ preferences });
     },
@@ -420,6 +441,25 @@ function Security() {
             label={t("Default link expiration")}
             labelHidden
             disabled={!can.setDefaultShareExpiry}
+            short
+          />
+        </SettingRow>
+        <SettingRow
+          label={t("Search history retention")}
+          name={TeamPreference.SearchHistoryRetentionDays}
+          description={t(
+            "Search history older than this period is automatically deleted."
+          )}
+        >
+          <InputSelect
+            value={String(
+              team.getPreference(TeamPreference.SearchHistoryRetentionDays)
+            )}
+            options={searchHistoryRetentionOptions}
+            onChange={handleSearchHistoryRetentionChange}
+            label={t("Search history retention")}
+            labelHidden
+            disabled={!can.update}
             short
           />
         </SettingRow>

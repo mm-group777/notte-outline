@@ -71,6 +71,10 @@ export enum TeamPreference {
   DefaultShareExpiryDays = "defaultShareExpiryDays",
   /** The number of days until users must sign in again. */
   SessionLengthDays = "sessionLengthDays",
+  /** The number of days search history is retained. */
+  SearchHistoryRetentionDays = "searchHistoryRetentionDays",
+  /** The number of days search history is retained. */
+  SearchHistoryRetention = "searchHistoryRetention",
 }
 
 /** Workspace preference values, keyed by preference. */
@@ -92,4 +96,6 @@ export type TeamPreferences = {
   [TeamPreference.PersonalDocs]?: boolean;
   [TeamPreference.DefaultShareExpiryDays]?: number;
   [TeamPreference.SessionLengthDays]?: number;
+  [TeamPreference.SearchHistoryRetentionDays]?: number;
+  [TeamPreference.SearchHistoryRetention]?: number;
 };

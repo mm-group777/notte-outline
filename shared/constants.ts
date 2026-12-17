@@ -109,6 +109,8 @@ export const TeamPreferenceDefaults: TeamPreferences = {
   [TeamPreference.PersonalDocs]: true,
   [TeamPreference.DefaultShareExpiryDays]: 0,
   [TeamPreference.SessionLengthDays]: 90,
+  [TeamPreference.SearchHistoryRetentionDays]: 365,
+  [TeamPreference.SearchHistoryRetention]: 365,
 };
 
 export const DocumentPreferenceDefaults: DocumentPreferences = {
